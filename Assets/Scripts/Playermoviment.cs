@@ -3,20 +3,20 @@ using UnityEngine;
 public class playermoviment : MonoBehaviour
 {
    [SerializeField] private float moveSpeed = 1f;
-    private Playercontrol PlayerControls; 
+    private Playercontrol playerControls; 
     private Vector2 movement; 
     private Rigidbody2D rb; 
     private Animator myAnimator;
     
     private void Awake() 
     {
-         PlayerControls = new Playercontrol();
+         playerControls = new Playercontrol();
           rb = GetComponent<Rigidbody2D>(); 
           myAnimator = GetComponent<Animator>(); 
     }
     private void OnEnable()
     {
-          PlayerControls.Enable();
+          playerControls.Enable();
     }
 
     void Start()
@@ -36,7 +36,7 @@ public class playermoviment : MonoBehaviour
 
     private void PlayerInput() 
     {
-         movement = playerControls.moviment.move.ReadValue<Vector2>(); 
+         movement = playerControls.Moviment.Move.ReadValue<Vector2>(); 
          
          myAnimator.SetFloat("moveX",movement.x);
          myAnimator.SetFloat("moveY",movement.y);
@@ -44,7 +44,7 @@ public class playermoviment : MonoBehaviour
 
     private void Move()
     {
-         rb.MovePosition(rb.position + moviment * (moveSpeed * Time.fixedDeltaTime)); 
+         rb.MovePosition(rb.position + movement * (moveSpeed * Time.fixedDeltaTime)); 
     }
 
 }
